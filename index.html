@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigG Coin — $BIGG on Solana</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #f0f0f0; }
+  a { color: inherit; text-decoration: none; }
+  .site { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 2rem; border-bottom: 1px solid #222; margin-bottom: 3rem; }
+  .nav-logo { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .logo-circle { width: 36px; height: 36px; border-radius: 50%; background: #534AB7; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #CECBF6; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { font-size: 14px; color: #888; }
+  .nav-links a:hover { color: #f0f0f0; }
+  .hero { text-align: center; padding: 4rem 0; }
+  .hero-badge { display: inline-block; font-size: 12px; padding: 4px 14px; border-radius: 99px; background: #1a1730; color: #AFA9EC; border: 1px solid #3C3489; margin-bottom: 1.5rem; }
+  .hero h1 { font-size: 52px; font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
+  .hero-sub { font-size: 18px; color: #888; max-width: 480px; margin: 0 auto 2rem; line-height: 1.6; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { padding: 12px 28px; border-radius: 8px; background: #534AB7; color: #fff; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #3C3489; }
+  .btn-secondary { padding: 12px 28px; border-radius: 8px; background: transparent; color: #f0f0f0; border: 1px solid #333; font-size: 15px; cursor: pointer; }
+  .btn-secondary:hover { background: #111; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 3rem 0; }
+  .stat-card { background: #111; border-radius: 12px; padding: 1.5rem; text-align: center; border: 1px solid #222; }
+  .stat-label { font-size: 12px; color: #666; margin-bottom: 8px; }
+  .stat-value { font-size: 26px; font-weight: 700; }
+  .section { padding: 3rem 0; border-top: 1px solid #222; }
+  .section h2 { font-size: 28px; font-weight: 700; margin-bottom: 0.5rem; }
+  .section-sub { font-size: 15px; color: #888; margin-bottom: 2rem; line-height: 1.6; }
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .feature-card { background: #111; border: 1px solid #222; border-radius: 12px; padding: 1.5rem; }
+  .feature-icon { width: 40px; height: 40px; border-radius: 10px; background: #1a1730; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 20px; }
+  .feature-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .feature-card p { font-size: 13px; color: #888; line-height: 1.6; }
+  .token-info { background: #111; border: 1px solid #222; border-radius: 12px; padding: 1.25rem; }
+  .token-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #1a1a1a; font-size: 14px; }
+  .token-row:last-child { border-bottom: none; }
+  .token-row-label { color: #666; }
+  .token-row-value { font-weight: 600; }
+  .mono { font-family: monospace; font-size: 12px; color: #AFA9EC; }
+  .copy-btn { font-size: 11px; padding: 3px 8px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: #888; cursor: pointer; margin-left: 8px; }
+  .copy-btn:hover { color: #f0f0f0; }
+  .community { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .comm-card { background: #111; border: 1px solid #222; border-radius: 12px; padding: 1.5rem; display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .comm-card:hover { border-color: #534AB7; }
+  .comm-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 22px; }
+  .comm-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .comm-card p { font-size: 12px; color: #666; }
+  footer { padding: 2rem 0; border-top: 1px solid #222; margin-top: 3rem; display: flex; justify-content: space-between; font-size: 13px; color: #666; }
+  @media(max-width:600px) {
+    .hero h1 { font-size: 36px; }
+    .stats { grid-template-columns: 1fr; }
+    .features { grid-template-columns: 1fr; }
+    .community { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="site">
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-circle">BG</div>
+      BigG Coin
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#community">Community</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">Live on Solana</div>
+    <h1>Big Gorilla.<br>Big Gangster.<br>Big G.</h1>
+    <p class="hero-sub">The community coin for those who move big, think big, and play big. Built on Solana. Built different.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="window.open('https://raydium.io/swap/?inputCurrency=sol&outputCurrency=HmKTVFFm2LhR8ZdwGwdihBaEaeZpR8iA2ojMoqajvrER')">Buy $BIGG</button>
+      <button class="btn-secondary" onclick="window.open('https://explorer.solana.com/address/HmKTVFFm2LhR8ZdwGwdihBaEaeZpR8iA2ojMoqajvrER')">View on Explorer</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Total supply</div>
+      <div class="stat-value">100M</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Token</div>
+      <div class="stat-value">$BIGG</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Network</div>
+      <div class="stat-value">Solana</div>
+    </div>
+  </div>
+
+  <div class="section" id="about">
+    <h2>Why BigG?</h2>
+    <p class="section-sub">BigG isn't just a coin — it's a mindset. Big gorilla energy. Big gangster moves. Big game only. If you know, you know.</p>
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast & cheap</h3>
+        <p>Built on Solana for near-instant transactions and minimal fees. Built for the big moves.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🦍</div>
+        <h3>Community first</h3>
+        <p>No VCs, no insiders. 100 million tokens, all in circulation, all for the community.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Transparent</h3>
+        <p>Fully on-chain. Verify everything on Solana Explorer. No hidden supply, no tricks.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Big game only</h3>
+        <p>BigG is for those who think big. Big gorilla. Big gangster. Big G on Solana.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="tokenomics">
+    <h2>Token info</h2>
+    <p class="section-sub">Everything you need to add $BIGG to your wallet.</p>
+    <div class="token-info">
+      <div class="token-row">
+        <span class="token-row-label">Token name</span>
+        <span class="token-row-value">BigG Coin</span>
+      </div>
+      <div class="token-row">
+        <span class="token-row-label">Symbol</span>
+        <span class="token-row-value">$BIGG</span>
+      </div>
+      <div class="token-row">
+        <span class="token-row-label">Network</span>
+        <span class="token-row-value">Solana (SPL)</span>
+      </div>
+      <div class="token-row">
+        <span class="token-row-label">Total supply</span>
+        <span class="token-row-value">100,000,000</span>
+      </div>
+      <div class="token-row">
+        <span class="token-row-label">Decimals</span>
+        <span class="token-row-value">9</span>
+      </div>
+      <div class="token-row">
+        <span class="token-row-label">Mint address</span>
+        <span style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+          <span class="mono">HmKTVFFm2LhR8ZdwGwdihBaEaeZpR8iA2ojMoqajvrER</span>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('HmKTVFFm2LhR8ZdwGwdihBaEaeZpR8iA2ojMoqajvrER');this.textContent='Copied!'">Copy</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="community">
+    <h2>Join the community</h2>
+    <p class="section-sub">Connect with other BigG holders. More links coming soon.</p>
+    <div class="community">
+      <a class="comm-card" href="https://twitter.com/biggcoin" target="_blank">
+        <div class="comm-icon" style="background:#0f1923;">𝕏</div>
+        <div>
+          <h3>Twitter / X</h3>
+          <p>Follow for updates and alpha</p>
+        </div>
+      </a>
+      <a class="comm-card" href="https://t.me/biggcoin" target="_blank">
+        <div class="comm-icon" style="background:#0f1923;">✈</div>
+        <div>
+          <h3>Telegram</h3>
+          <p>Chat with the BigG community</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>BigG Coin — $BIGG on Solana</span>
+    <span>100,000,000 supply · Built different</span>
+  </footer>
+</div>
+</body>
+</html>
